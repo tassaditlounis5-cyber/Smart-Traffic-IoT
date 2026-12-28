@@ -1,0 +1,38 @@
+<div class="st-app">
+  <header class="st-header"><div><div class="st-kicker">SMART CITY / IOT</div><h1>SMART TRAFFIC</h1><p>Centre de supervision · Carrefour 01</p></div><div class="st-status" data-el="status" role="status">En attente</div></header>
+  <div class="st-meta"><span>ESP32 · ESP-NOW · MQTT</span><span data-el="updated">Aucune mesure reçue</span></div>
+  <div class="st-kpis">
+    <div class="st-panel"><small>AXE ACTUEL</small><strong data-el="phase">—</strong><span data-el="state">—</span></div>
+    <div class="st-panel"><small>MODE</small><strong data-el="mode">—</strong><span data-el="priority">—</span></div>
+    <div class="st-panel"><small>OCCUPATION TOTALE</small><strong data-el="occ">—</strong><span>4 voies surveillées</span></div>
+    <div class="st-panel"><small>PRIORITÉS OBSERVÉES</small><strong data-el="count">0</strong><span>Depuis ouverture</span></div>
+  </div>
+  <div class="st-main">
+    <section class="st-panel st-map"><div class="st-section"><h2>Jumeau numérique</h2><span>État déclaré des feux</span></div>
+      <svg viewBox="0 0 440 330" class="st-road" role="img" aria-label="Carrefour virtuel à quatre directions">
+        <rect width="440" height="330" rx="12" fill="#173532"/>
+        <g fill="#244744" stroke="#39605b" stroke-width="1"><rect x="10" y="10" width="145" height="96" rx="8"/><rect x="285" y="10" width="145" height="96" rx="8"/><rect x="10" y="224" width="145" height="96" rx="8"/><rect x="285" y="224" width="145" height="96" rx="8"/></g>
+        <g fill="#43515e"><rect x="164" width="112" height="330"/><rect y="115" width="440" height="100"/></g>
+        <g stroke="#9ba8af" stroke-dasharray="9 8" stroke-width="2"><path d="M220 0V108 M220 222V330 M0 165H155 M285 165H440"/></g>
+        <g stroke="#eef2f5" stroke-width="4"><path d="M167 109H220 M220 221H273 M158 165V212 M282 118V165"/></g>
+        <g font-size="12" font-weight="700" fill="#fff" text-anchor="middle"><text x="220" y="17">NORD</text><text x="220" y="322">SUD</text><text x="29" y="139">OUEST</text><text x="414" y="139">EST</text></g>
+        <g data-axis="NS" transform="translate(135,48)"><rect width="25" height="65" rx="5" fill="#101827" stroke="#718096"/><circle data-light="ROUGE" cx="12.5" cy="13" r="7"/><circle data-light="JAUNE" cx="12.5" cy="32.5" r="7"/><circle data-light="VERT" cx="12.5" cy="52" r="7"/></g>
+        <g data-axis="NS" transform="translate(280,217)"><rect width="25" height="65" rx="5" fill="#101827" stroke="#718096"/><circle data-light="ROUGE" cx="12.5" cy="13" r="7"/><circle data-light="JAUNE" cx="12.5" cy="32.5" r="7"/><circle data-light="VERT" cx="12.5" cy="52" r="7"/></g>
+        <g data-axis="EO" transform="translate(100,220)"><rect width="25" height="65" rx="5" fill="#101827" stroke="#718096"/><circle data-light="ROUGE" cx="12.5" cy="13" r="7"/><circle data-light="JAUNE" cx="12.5" cy="32.5" r="7"/><circle data-light="VERT" cx="12.5" cy="52" r="7"/></g>
+        <g data-axis="EO" transform="translate(315,46)"><rect width="25" height="65" rx="5" fill="#101827" stroke="#718096"/><circle data-light="ROUGE" cx="12.5" cy="13" r="7"/><circle data-light="JAUNE" cx="12.5" cy="32.5" r="7"/><circle data-light="VERT" cx="12.5" cy="52" r="7"/></g>
+        <g data-el="ambulance" visibility="hidden"><rect width="32" height="45" rx="5" fill="#f8fafc" stroke="#f87171" stroke-width="2"/><path d="M8 23H24 M16 15V31" stroke="#dc2626" stroke-width="4"/><rect x="8" y="4" width="16" height="5" rx="2" fill="#60a5fa"/></g>
+        <g fill="#101827" opacity=".92"><rect x="174" y="146" width="92" height="38" rx="6"/></g><text data-el="mapstate" x="220" y="170" fill="#fff" text-anchor="middle" font-size="12" font-weight="700">INCONNU</text>
+      </svg><div class="st-note">Les feux reflètent les messages reçus, pas une mesure électrique des LED. Le véhicule prioritaire représente la demande V2I, pas sa position GPS.</div>
+    </section>
+    <section class="st-panel"><div class="st-section"><h2>Circulation</h2><span>Mesures instantanées</span></div>
+      <div class="st-axis"><div><b>Nord–Sud</b><span data-el="ns">—</span></div><div class="st-bar"><i data-el="barNS"></i></div><div><small>Attente de l’axe</small><strong data-el="waitNS">—</strong></div></div>
+      <div class="st-axis st-east"><div><b>Est–Ouest</b><span data-el="eo">—</span></div><div class="st-bar"><i data-el="barEO"></i></div><div><small>Attente de l’axe</small><strong data-el="waitEO">—</strong></div></div>
+      <div class="st-section"><h2>Vigilance</h2><span>Alertes locales</span></div><div class="st-alert" data-el="alert" role="status">En attente de télémétrie.</div>
+    </section>
+  </div>
+  <div class="st-main st-bottom">
+    <section class="st-panel"><div class="st-section"><h2>Évolution de l’attente</h2><span>5 dernières minutes observées</span></div><div class="st-legend"><span>● Nord–Sud</span><span>● Est–Ouest</span></div><svg class="st-chart" data-el="chart" viewBox="0 0 520 180" role="img" aria-label="Graphique des temps d'attente"></svg><div class="st-stats"><div><small>Moy. NS / EO</small><b data-el="avg">—</b></div><div><small>Max. NS / EO</small><b data-el="max">—</b></div></div><div class="st-note">Statistiques d’échantillons observés, pas une moyenne par véhicule.</div></section>
+    <section class="st-panel"><div class="st-section"><h2>Journal des événements</h2><span>Session courante</span></div><div class="st-log" data-el="log">Aucun événement observé.</div><button class="st-export" type="button" data-el="export" disabled>Exporter les mesures CSV</button><div class="st-note">Historique local de la session (30 min max. de mesures ; 30 événements). Aucun ordre envoyé aux feux.</div></section>
+  </div>
+  <footer>PROJET IoT · Carrefour intelligent · Supervision en lecture seule</footer>
+</div>

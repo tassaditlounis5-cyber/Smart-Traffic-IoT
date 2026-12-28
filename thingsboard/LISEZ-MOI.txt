@@ -1,0 +1,14 @@
+SMART TRAFFIC — widget personnalisé ThingsBoard Cloud
+
+1. Ouvrir Resources > Widgets > Widgets bundles (ou Widget library selon la version).
+2. Créer un bundle Smart Traffic puis Add new widget > Create new widget > Latest values.
+3. Remplacer intégralement HTML, CSS et JavaScript par widget.html, widget.css, widget.js. Cliquer Run puis Save.
+4. Ouvrir un dashboard, Edit > Add widget, sélectionner Smart Traffic. Sélectionner un seul appareil : le carrefour.
+5. Ajouter ces sept clés de type Time series : phase, etat, priorite, vehiculesNS, vehiculesEO, attenteNS, attenteEO. Respecter la casse.
+6. Désactiver si possible le titre du widget standard, agrandir le widget et sauvegarder.
+7. Démarrer la maquette. Vérifier les mesures et les transitions ; en l’absence de nouvelles mesures complètes pendant 10 s les feux deviennent inconnus.
+
+Le widget n’envoie aucune commande. Les données sont celles déclarées par le firmware V12. Les statistiques portent sur les échantillons des 5 dernières minutes vus depuis l’ouverture. Export CSV : 30 minutes maximum, 1800 échantillons max. Journal : 30 événements maximum. Les priorités comptées sont les changements observés vers une direction, sans compter celle déjà active à l’ouverture. Les événements brefs entre deux mesures peuvent manquer. Les alertes sont locales au widget, non persistantes, pas des alarmes ThingsBoard serveur.
+
+Le fichier apercu_smart_traffic.html fonctionne seul dans un navigateur, mais contient des données simulées ; il ne se connecte pas à ThingsBoard.
+Documentation : https://thingsboard.io/docs/paas/user-guide/contribution/widgets-development/latest-values/
